@@ -1,0 +1,3 @@
+/* This file intentionally left light. Consumers should provide Tailwind theme.
+   Reference: set `backgroundImage.calendar-disabled-hour` to a repeating-linear-gradient
+   to style non-working hours in week/day views. */

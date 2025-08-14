@@ -1,0 +1,31 @@
+import { defineConfig } from "tsup";
+
+export default defineConfig({
+	entry: ["src/index.ts"],
+	format: ["esm", "cjs"],
+	dts: true,
+	clean: true,
+	treeshake: true,
+	splitting: false,
+	external: [
+		"react",
+		"react-dom",
+		"class-variance-authority",
+		"react-day-picker",
+		"@radix-ui/react-avatar",
+		"@radix-ui/react-select",
+		"@radix-ui/react-scroll-area",
+		"@radix-ui/react-slot",
+		"@radix-ui/react-accordion",
+		"@radix-ui/react-tooltip",
+		"@radix-ui/react-dialog",
+		"@radix-ui/react-label",
+		"@radix-ui/react-popover",
+		"@radix-ui/react-separator",
+		"@radix-ui/react-switch",
+		"react-dnd",
+		"react-dnd-html5-backend",
+		"lucide-react",
+		"date-fns",
+	],
+});
