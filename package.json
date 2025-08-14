@@ -2,12 +2,16 @@
   "name": "big-calendar",
   "version": "0.1.0",
   "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "turbo": "next dev --turbo"
+    "turbo": "next dev --turbo",
+    "build:lib": "npm --prefix packages/react-calendar-planner.js run build"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.0.1",
