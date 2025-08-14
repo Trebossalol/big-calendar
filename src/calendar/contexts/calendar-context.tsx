@@ -36,10 +36,40 @@ const WORKING_HOURS = {
 
 const VISIBLE_HOURS = { from: 7, to: 18 };
 
-export function CalendarProvider({ children, users, events }: { children: React.ReactNode; users: IUser[]; events: IEvent[] }) {
-  const [badgeVariant, setBadgeVariant] = useState<TBadgeVariant>("colored");
-  const [visibleHours, setVisibleHours] = useState<TVisibleHours>(VISIBLE_HOURS);
-  const [workingHours, setWorkingHours] = useState<TWorkingHours>(WORKING_HOURS);
+interface CalendarProviderProps {
+  children: React.ReactNode;
+  users: IUser[];
+  events: IEvent[];
+  /**
+   * Optional customization that allows consumers of the calendar library to
+   * define the default badge variant that will be used when rendering event
+   * dots ("colored" | "outline"). Falls back to "colored" when omitted.
+   */
+  initialBadgeVariant?: TBadgeVariant;
+  /**
+   * Optional customization that allows consumers to define the daily time
+   * range visible in the calendar (in 24-hour format). Falls back to the
+   * component default when omitted.
+   */
+  initialVisibleHours?: TVisibleHours;
+  /**
+   * Optional customization that specifies the organisation working hours that
+   * should be visually highlighted. Defaults to a Monday-Friday 08-17 setup.
+   */
+  initialWorkingHours?: TWorkingHours;
+}
+
+export function CalendarProvider({
+  children,
+  users,
+  events,
+  initialBadgeVariant = "colored",
+  initialVisibleHours = VISIBLE_HOURS,
+  initialWorkingHours = WORKING_HOURS,
+}: CalendarProviderProps) {
+  const [badgeVariant, setBadgeVariant] = useState<TBadgeVariant>(initialBadgeVariant);
+  const [visibleHours, setVisibleHours] = useState<TVisibleHours>(initialVisibleHours);
+  const [workingHours, setWorkingHours] = useState<TWorkingHours>(initialWorkingHours);
 
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [selectedUserId, setSelectedUserId] = useState<IUser["id"] | "all">("all");

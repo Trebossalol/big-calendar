@@ -1,0 +1,44 @@
+{
+  "name": "react-calendar-planner.js",
+  "version": "0.1.0",
+  "description": "A fully featured, responsive calendar component for React applications.",
+  "keywords": [
+    "calendar",
+    "planner",
+    "react",
+    "schedule",
+    "events"
+  ],
+  "author": "Your Name <you@example.com>",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "module": "dist/index.esm.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "import": "./dist/index.esm.js",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "peerDependencies": {
+    "react": ">=17",
+    "react-dom": ">=17"
+  },
+  "dependencies": {
+    "date-fns": "^3.0.0",
+    "lucide-react": "^0.488.0",
+    "react-dnd": "^16.0.1",
+    "react-dnd-html5-backend": "^16.0.1"
+  },
+  "devDependencies": {
+    "tsup": "^7.2.0",
+    "typescript": "^5.6.3"
+  },
+  "scripts": {
+    "build": "tsup src/index.tsx --dts --format esm,cjs --minify --out-dir dist"
+  }
+}
